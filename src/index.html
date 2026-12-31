@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:;">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NXX Client - Ice Edition</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="mark">❄</span><div><strong>NXX</strong><small>ICE EDITION</small></div></div>
+      <nav>
+        <button class="nav active" data-page="home">Inicio</button>
+        <button class="nav" data-page="modules">Módulos</button>
+        <button class="nav" data-page="profiles">Perfiles</button>
+        <button class="nav" data-page="settings">Ajustes</button>
+      </nav>
+      <div class="side-foot">BEDROCK COMPANION<br><span>Windows 10 / 11</span></div>
+    </aside>
+    <main>
+      <header><span class="eyebrow">NXX CLIENT / 0.5.0</span><span class="status"><i></i> Launcher preview</span></header>
+      <section id="home" class="page active-page">
+        <div class="hero">
+          <div class="eyebrow">ICE EDITION</div>
+          <h1>Tu Minecraft.<br><em>Tu estilo.</em></h1>
+          <p>Una base ligera y modular para tu experiencia Bedrock.</p>
+          <button class="primary" id="play">JUGAR</button>
+          <p class="hint" id="play-hint">La detección y el lanzamiento de Bedrock todavía no están implementados.</p>
+        </div>
+        <div class="tiles">
+          <article><span>01 / HUD</span><h3>Información clara</h3><p>Preparamos módulos visuales compatibles con las API oficiales.</p></article>
+          <article><span>02 / PERFORMANCE</span><h3>Ligero por diseño</h3><p>Funciones opcionales y perfiles configurables.</p></article>
+          <article><span>03 / PROFILES</span><h3>Una configuración para cada mundo</h3><p>Organiza tus preferencias sin tocar archivos del juego.</p></article>
+        </div>
+      </section>
+      <section id="modules" class="page">
+        <div class="eyebrow">PERSONALIZACIÓN</div><h2>Módulos</h2>
+        <p class="muted">Catálogo inicial. Los interruptores son visuales en esta versión preliminar.</p>
+        <div class="module-list">
+          <label><span><b>Coordinates HUD</b><small>Coordenadas del jugador</small></span><input type="checkbox" checked></label>
+          <label><span><b>Direction HUD</b><small>Orientación del jugador</small></span><input type="checkbox" checked></label>
+          <label><span><b>Speedometer</b><small>Velocidad estimada</small></span><input type="checkbox"></label>
+          <label><span><b>World Clock</b><small>Hora del mundo</small></span><input type="checkbox"></label>
+          <label><span><b>Session Timer</b><small>Duración de sesión</small></span><input type="checkbox"></label>
+        </div>
+      </section>
+      <section id="profiles" class="page"><div class="eyebrow">CONFIGURACIONES</div><h2>Perfiles</h2><div class="profile-grid"><article><h3>Ice</h3><p>Equilibrado para uso diario.</p></article><article><h3>PvP</h3><p>Enfoque en indicadores compatibles.</p></article><article><h3>Survival</h3><p>Información útil para explorar.</p></article><article><h3>Minimal</h3><p>Interfaz reducida.</p></article></div></section>
+      <section id="settings" class="page"><div class="eyebrow">PREFERENCIAS</div><h2>Ajustes</h2><article class="notice"><b>Estado de integración</b><p>Este prototipo todavía no detecta instalaciones de Minecraft, no modifica el juego y no incluye integración nativa.</p></article><p class="muted">Versión <span id="version">0.5.0</span> · <span id="platform">Windows</span></p></section>
+    </main>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>
