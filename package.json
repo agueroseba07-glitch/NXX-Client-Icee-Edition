@@ -1,34 +1,6 @@
 {
-  "name": "nxx-client-ice-edition",
-  "version": "0.5.0",
-  "description": "NXX Client Ice Edition launcher foundation for Minecraft Bedrock",
-  "main": "src/main.js",
-  "scripts": {
-    "start": "electron .",
-    "dist:win": "electron-builder --win nsis"
-  },
-  "devDependencies": {
-    "electron": "^35.0.0",
-    "electron-builder": "^26.0.0"
-  },
-  "build": {
-    "appId": "com.nxxclient.iceedition",
-    "productName": "NXX Client - Ice Edition",
-    "directories": {
-      "output": "dist"
-    },
-    "files": [
-      "src/**/*",
-      "package.json"
-    ],
-    "win": {
-      "target": [
-        "nsis"
-      ]
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true
-    }
-  }
+  "name":"nxx-client-ice-edition","version":"0.5.0","description":"NXX Client Ice Edition launcher and Bedrock HUD add-on","main":"src/main.js",
+  "scripts":{"start":"electron .","dist:win":"electron-builder --win nsis"},
+  "devDependencies":{"electron":"^35.0.0","electron-builder":"^26.0.0"},
+  "build":{"appId":"com.nxxclient.iceedition","productName":"NXX Client - Ice Edition","directories":{"output":"dist"},"files":["src/**/*","resources/**/*","package.json"],"win":{"target":["nsis"]},"nsis":{"oneClick":false,"allowToChangeInstallationDirectory":true}}
 }
