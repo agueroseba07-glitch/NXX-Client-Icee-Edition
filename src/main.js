@@ -10,6 +10,19 @@ function bedrockDataPath() {
   return path.join(process.env.LOCALAPPDATA, "Packages", "Microsoft.MinecraftUWP_8wekyb3d8bbwe", "LocalState", "games", "com.mojang");
 }
 
+ipcMain.handle("nxx:detect", async () => {
+  if (process.platform !== "win32") return { found: false, message: "La detección automática está disponible en Windows 10/11." };
+  const candidates = [
+    bedrockDataPath(),
+    process.env.APPDATA && path.join(process.env.APPDATA, "Minecraft Bedrock"),
+    process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, "Packages", "Microsoft.MinecraftWindowsBeta_8wekyb3d8bbwe", "LocalState", "games", "com.mojang")
+  ].filter(Boolean);
+  for (const candidate of candidates) {
+    try { await fs.access(candidate); return { found: true, path: candidate, message: "Se encontraron datos de Minecraft Bedrock." }; } catch {}
+  }
+  return { found: false, message: "No se detectaron datos de Bedrock. Abre Minecraft una vez y vuelve a comprobar." };
+});
+
 ipcMain.handle("nxx:install-hud", async () => {
   const root = bedrockDataPath();
   if (!root) return { ok: false, message: "La instalación automática está preparada para Minecraft Bedrock de Microsoft Store en Windows." };
@@ -32,6 +45,18 @@ ipcMain.handle("nxx:launch", async () => {
   } catch {
     return { ok: false, message: "Windows no pudo abrir Minecraft automáticamente. Inícialo desde el menú Inicio." };
   }
+});
+
+ipcMain.handle("nxx:settings:load", async () => {
+  try { return JSON.parse(await fs.readFile(path.join(app.getPath("userData"), "settings.json"), "utf8")); }
+  catch { return {}; }
+});
+ipcMain.handle("nxx:settings:save", async (_event, settings) => {
+  if (!settings || typeof settings !== "object" || Array.isArray(settings)) return { ok: false };
+  const safe = { profile: String(settings.profile || "Ice"), modules: settings.modules && typeof settings.modules === "object" ? settings.modules : {} };
+  await fs.mkdir(app.getPath("userData"), { recursive: true });
+  await fs.writeFile(path.join(app.getPath("userData"), "settings.json"), JSON.stringify(safe, null, 2), "utf8");
+  return { ok: true };
 });
 
 function createWindow() {
