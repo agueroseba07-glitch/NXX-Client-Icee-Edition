@@ -1,33 +1,35 @@
 # NXX Client – Ice Edition
 
 **Version:** 0.5.0 (development)  
-**Target:** Minecraft Bedrock Edition on Windows 10 and Windows 11  
-**Design direction:** ice-blue, white and graphite  
-**Priority:** balance between features and performance
+**Target:** Minecraft Bedrock for Windows 10/11  
+**Current implementation:** Electron launcher + NXX Ice HUD behavior pack
 
-NXX Client is a modular companion/launcher project for Minecraft Bedrock. The first milestone focuses on a safe desktop launcher foundation and supported Bedrock add-on functionality.
+## Implemented in this commit
+- Windows desktop launcher shell.
+- **JUGAR** requests Minecraft launch through the registered Windows `minecraft:` protocol.
+- **INSTALAR NXX ICE HUD** copies the behavior pack to the standard Microsoft Store Bedrock development behavior-packs folder.
+- NXX Ice HUD displays player coordinates, cardinal direction and dimension through the Bedrock Script API.
+- Build workflow produces a Windows NSIS installer on pushes to `main`, manual dispatch, and version tags.
 
-## Project principles
+## Install and use the HUD
+1. Install and open the NXX Client launcher.
+2. Close Minecraft if it is running.
+3. Click **INSTALAR NXX ICE HUD**.
+4. Open Minecraft, edit a world and activate **NXX Ice HUD** under Behavior Packs.
+5. Enable required Script API/experimental options if prompted by your Bedrock version.
+6. Join the world.
 
-- Use documented Minecraft Bedrock Script API and add-on capabilities.
-- Keep optional modules disabled until enabled by the user.
-- Prefer low overhead and load features only when needed.
-- Keep Minecraft Retail and Preview profiles separate.
-- Do not inject DLLs, modify game memory, or bypass anti-cheat.
-- Do not claim native rendering, shader, replay, or long-distance LOD support until implemented and tested.
+The automatic installer currently targets the Microsoft Store/Gaming Services Bedrock package path. Minecraft Preview and alternate launchers may use different data folders.
 
-## Planned modules
+## Current limitations — stated honestly
+- The HUD is a behavior-pack add-on, not a native injected client.
+- The first module is coordinates/direction/dimension. Further HUD and PvP modules are not yet implemented.
+- No shader, renderer optimization, FPS boost, replay system or Distant Horizons integration is included yet.
+- Distant Horizons Bedrock requires its own compatible LeviLamina/mod-loader setup and exact game-version matching; it is not silently bundled here.
+- The Script API dependency is declared as `@minecraft/server` 2.0.0. If the installed Bedrock release does not provide it, the manifest must be matched to that release.
 
-- **NXX HUD:** coordinates, direction, speed, world clock, session timer and dimension.
-- **NXX PvP:** supported HUD elements such as keystrokes, CPS and armor display where platform APIs permit.
-- **NXX Performance:** lightweight profiles and configurable module loading.
-- **NXX Horizon:** research track for legitimate long-distance rendering integration; not part of the initial feature promise.
-- **NXX Launcher:** Windows desktop shell, profiles, settings, Bedrock detection and launch workflow.
+## Build
+GitHub Actions builds the Windows installer on a Windows runner. A source commit is not itself an installer; download the `.exe` only from a successful Actions run artifact or published release.
 
-## Development status
-
-This repository is the starting point for version 0.5.0. Features will be marked complete only after implementation and testing against the relevant Bedrock version.
-
-## Build target
-
-The Windows executable must be built and tested on a Windows runner. A source repository or launcher prototype is not itself an installable client.
+## Principles
+No DLL injection, game-memory modification, anti-cheat bypass, copied proprietary client code, or fake feature claims.
