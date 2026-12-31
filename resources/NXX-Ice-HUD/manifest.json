@@ -1,0 +1,6 @@
+{
+ "format_version":2,
+ "header":{"name":"NXX Ice HUD","description":"Lightweight coordinates, direction and dimension HUD for NXX Client.","uuid":"8f1a4c62-3e91-4d76-a2b8-1c5e7f903641","version":[0,5,0],"min_engine_version":[1,21,0]},
+ "modules":[{"type":"script","language":"javascript","uuid":"a2d7b913-6f48-4c05-9e31-7b2f8d604ac9","version":[0,5,0],"entry":"scripts/main.js"}],
+ "dependencies":[{"module_name":"@minecraft/server","version":"2.0.0"}]
+}
